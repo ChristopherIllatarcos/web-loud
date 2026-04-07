@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LOUD METAL | CHILE{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    
+    
+    <link rel="stylesheet" href="{% static 'banda/css/tienda.css' %}">
+    <link rel="stylesheet" href="{% static 'banda/css/video_loud.css' %}">
+    <link rel="stylesheet" href="{% static 'banda/css/versos.css' %}">
+    <link rel="stylesheet" href="{% static 'banda/css/tiempo.css' %}">
+    <link rel="stylesheet" href="{% static 'banda/css/discografia.css' %}">
+    <link rel="stylesheet" href="{% static 'banda/css/store.css' %}">
+    <link rel="stylesheet" href="{% static 'banda/css/global.css' %}?v=2.2">
+
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="fondo-maestro">
+
+    <header class="navbar-loud">
+        <nav class="navbar-slayer">
+            <div class="nav-left">
+                <a href="{% url 'banda:home' %}">
+                    <img src="{% static 'banda/img/icono_menu.png' %}" alt="LOUD METAL" class="img-logo-loud">
+                </a>
+                <div class="nav-links">
+                    <a href="{% url 'banda:home' %}" class="nav-item">HOME</a>
+                    
+                    <div class="dropdown-loud">
+                        <a href="#" class="nav-item">TOUR <i class="fas fa-caret-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="{% url 'banda:home' %}">HOME</a>
+                            <a href="{% url 'banda:proximas_giras' %}">PROXIMAS GIRAS</a>
+                            <a href="#seccion-explorar">COLECCIÓN EN VIVO</a>
+                            <a href="#seccion-explorar">IMÁGENES DE GIRA</a>
+                            <a href="#">TIENDA DE OBJETO DE COLECCIÓN</a>
+                        </div>
+                    </div>
+
+                    <a href="#" class="nav-item">DISCOGRAFÍA</a>
+
+                    <div class="dropdown-loud">
+                        <a href="#" class="nav-item">TIENDA <i class="fas fa-caret-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#" target="_blank" rel="noopener noreferrer">
+                                TIENDA DE OBJETO DE COLECCIÓN <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
+                            </a>
+                            <a href="#">TIENDA DE PRODUCTOS LOUD</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <a href="https://open.spotify.com/artist/15xksE7bWbNeH0rg1YjSpD" target="_blank" class="social-icon"><i class="fa-brands fa-spotify"></i></a>
+                <a href="https://www.instagram.com/loud_metal/" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/channel/UCmrihtVDBwL_QaNyN2zKToQ" 
+                   class="social-icon" 
+                   target="_blank" 
+                   rel="noopener noreferrer">
+                  <i class="fab fa-youtube"></i>
+                </a>
+                <span class="login-icon-only"><i class="fas fa-user-lock"></i></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+<footer class="footer-loud">
+    <div class="footer-content">
+        <div class="footer-links-left">
+            <a href="#" target="_blank" rel="noopener noreferrer">
+                TIENDA DE OBJETO DE COLECCIÓN <i class="fas fa-external-link-alt" style="font-size: 10px;"></i>
+            </a>
+            <a href="#">TIENDA DE PRODUCTOS LOUD</a>
+            <a href="/">HOME</a>
+        </div>
+
+        <div class="footer-center">
+            <div class="logo-footer">
+                <img src="{% static 'banda/img/logo.png' %}" alt="Loud Metal Logo">
+            </div>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/loud_metal/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://open.spotify.com/intl-es/artist/15xksE7bWbNeH0rg1YjSpD" target="_blank"><i class="fa-brands fa-spotify"></i></a>
+                <a href="https://www.youtube.com/channel/UCmrihtVDBwL_QaNyN2zKToQ" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="newsletter-wrapper">
+            <form action="#" method="POST" class="newsletter-form">
+                {% csrf_token %}
+                <input type="email" name="email" placeholder="Unete a LOUD con tu Email" required>
+                <button type="submit">UNIR</button>
+            </form>
+        </div>
+    </div>
+    <p class="copy">© 2026 LOUD METAL CHILE</p>
+</footer>
+
+      <a href="#" id="btn-subir-loud" title="Volver al inicio">
+        <span class="flecha-mística">▲</span>
+      </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    {% load static %}
+    <script src="{% static 'banda/js/main.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+  
+
+</body>
+</html>

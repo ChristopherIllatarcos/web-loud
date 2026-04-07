@@ -1,0 +1,115 @@
+/* --- ESTILOS SECCIÓN TIEMPO (LOUD METAL CHILE) --- */
+
+.seccion-tiempo-loud {
+    position: relative;
+    width: 100%;
+    /* Aumentamos el ancho visual subiendo el height a 85% de la pantalla */
+    height: 85vh; 
+    min-height: 600px;
+    background-color: #000;
+    overflow: hidden;
+}
+
+/* Contenedor de Fondos */
+.background-crossfade {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+}
+.slide-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    z-index: 1;
+}
+
+.slide-bg.active {
+    opacity: 0.7;
+    z-index: 2;
+    /* Aplicamos el temblor constante mientras esté activo */
+    animation: slayerShake 1.5s infinite ease-in-out;
+}
+
+/* Efecto Viñeta (Bordes oscuros) */
+.seccion-tiempo-loud::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, transparent 10%, rgba(0,0,0,0.95) 100%);
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* BLOQUE DE TEXTO (EL CENTRADO REAL) */
+.content-tiempo {
+    position: absolute;
+    top: 55%; /* Un poco más abajo del centro para lucir las caras */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #ffffff;
+    width: 90%;
+    max-width: 900px;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* Solo mostramos el texto del slide que está activo */
+.slide-bg.active .content-tiempo {
+    opacity: 1;
+}
+
+/* --- ESTILOS DE TEXTO --- */
+.tag-superior {
+    letter-spacing: 5px;
+    color: #aaaaaa;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.titulo-proximamente {
+    font-size: 4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #fff;
+    /* Un toque de verde místico en el brillo del texto */
+    text-shadow: 0 0 20px rgba(0, 255, 100, 0.4), 2px 2px 5px #000;
+    letter-spacing: -2px;
+}   
+
+.texto-cronologia {
+    font-size: 1.4rem;
+    line-height: 1.4;
+    color: #fff;
+    font-weight: 500;
+    background: rgba(0,0,0,0.4); /* Fondo sutil para legibilidad */
+    padding: 10px;
+    display: inline-block;
+}
+/* Responsivo para móviles */
+@media (max-width: 768px) {
+    .titulo-proximamente { font-size: 2rem; }
+    .texto-cronologia { font-size: 1rem; }
+    .seccion-tiempo-loud { height: 60vh; }
+}
+
+/* --- EFECTO DE TEMBLOR (SHAKE) --- */
+/* Vibración Sutil (Efecto Amplificador) */
+@keyframes slayerShake {
+    0%   { transform: translate(0, 0); }
+    20%  { transform: translate(-1px, 0.5px); }
+    40%  { transform: translate(1px, -1px); }
+    60%  { transform: translate(-1px, -0.5px); }
+    80%  { transform: translate(1px, 1px); }
+    100% { transform: translate(0, 0); }
+}

@@ -1,0 +1,4 @@
+media/videos_portada/
+*.mp4
+db.sqlite3
+__pycache__/

@@ -1,0 +1,153 @@
+/* 1. Limpieza de fondos del body */
+body {
+    background: none !important;
+    background-color: #000 !important;
+}
+
+/* EL CONTENEDOR MAESTRO */
+.tour-page-wrapper {
+    /* Forzamos que el contenedor ocupe TODA la pantalla */
+    min-height: 100vh !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding-top: 100px !important;
+    padding-bottom: 50px;
+
+    /* RUTA CORREGIDA PARA CSS: Subimos de 'css' a 'banda' y entramos a 'img' */
+    background-image: url('../img/fondo.png') !important;
+    
+    background-size: cover !important;
+    background-position: center !important;
+    background-attachment: fixed !important;
+    background-repeat: no-repeat !important;
+
+    /* Sin filtros por ahora para asegurar que lo veas */
+    background-blend-mode: normal !important;
+    filter: none !important;
+}
+
+/* Título Principal */
+.metal-title {
+    color: #ff0000 !important;
+    font-size: 4rem;
+    font-weight: 900;
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+    letter-spacing: 5px;
+}
+
+/* El Divisor */
+.tour-divider {
+    width: 250px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #ff0000, transparent);
+    margin: 20px auto 50px;
+}
+
+/* Lista de Giras */
+.tour-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Contenedor de cada fila de show */
+.tour-item {
+    width: 100%;
+    max-width: 850px; 
+    background: rgba(15, 15, 15, 0.8) !important; /* Bajé un pelo la opacidad para que veas el verde */
+    border-left: 5px solid #00ff00 !important;
+    margin-bottom: 15px;
+    padding: 20px 40px; 
+    
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    
+    transition: all 0.4s ease;
+}
+
+.tour-item:hover {
+    background: rgba(30, 0, 0, 0.9) !important;
+    border-left: 5px solid #ff0000 !important;
+    transform: scale(1.02) translateX(10px);
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.2);
+}
+
+/* Información Izquierda */
+.info {
+    flex: 1;
+    text-align: left;
+}
+
+.date-text {
+    color: #ff0000;
+    font-weight: bold;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+.fest-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+    text-transform: uppercase;
+    display: block;
+}
+
+/* Ubicación Centro */
+.tour-location {
+    flex: 1; 
+    text-align: center;
+    color: #ccc;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.tour-location i {
+    color: #ff0000;
+    margin-right: 8px;
+}
+
+/* Acciones Derecha */
+.actions {
+    flex: 1;
+    text-align: right;
+}
+
+/* Botón de Tickets */
+.btn-tickets {
+    background: transparent;
+    color: #00ff00 !important;
+    border: 2px solid #00ff00 !important;
+    padding: 12px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.btn-tickets:hover {
+    background: #00ff00 !important;
+    color: #000 !important;
+    box-shadow: 0 0 20px #00ff00;
+}
+
+/* Footer */
+.powered-by {
+    color: #444;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-top: 50px;
+    text-align: right;
+}
+
+/* Asegurar centrado del header */
+.text-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}

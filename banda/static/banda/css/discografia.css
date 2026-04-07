@@ -1,0 +1,125 @@
+/* --- ESTILO DISCOGRAFÍA SLAYER / LOUD --- */
+.seccion-discografia-slayer {
+    background-color: #000;
+    color: #fff;
+    /* Reducimos el padding superior e inferior de 80px a 40px */
+    padding: 40px 5%; 
+    font-family: 'Inter', sans-serif;
+}
+
+.disco-header-top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.etiqueta-seccion {
+    border: 1px solid #333;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    background: rgba(255,255,255,0.05);
+}
+
+.link-ver-todo {
+    position: absolute;
+    right: 0;
+    color: #fff;
+    text-decoration: underline;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* Grilla de la fila */
+.fila-disco-pro {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    align-items: center;
+    gap: 30px;
+    /* Reducimos el padding de la fila de 50px a 20px */
+    padding: 20px 0; 
+    border-bottom: 1px solid #111;
+}
+/* Columna Fecha */
+.col-disco-fecha p {
+    text-align: right;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    color: #fff;
+    font-weight: 300;
+}
+
+/* Columna Central */
+.col-disco-central {
+    text-align: center;
+}
+
+.titulo-album-rojo {
+    color: #d10000;
+    font-size: 4.5rem;
+    font-weight: 900;
+    /* Reducimos el margen inferior del título */
+    margin-bottom: 5px; 
+    letter-spacing: -2px;
+    text-transform: uppercase;
+}
+
+.marco-portada-metal img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.9);
+}
+
+/* Columna Botón */
+.col-disco-accion {
+    text-align: left;
+}
+
+.btn-escuchar-slayer {
+    background-color: #fff;
+    color: #000;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s ease;
+}
+
+.btn-escuchar-slayer:hover {
+    background-color: #d10000;
+    color: #fff;
+}
+
+.seccion-tiempo-loud {
+    position: relative;
+    width: 100%;
+    /* Cambiamos el height fijo por uno más pequeño o min-height */
+    height: 65vh; 
+    min-height: 450px;
+    background-color: #000;
+    overflow: hidden;
+}
+
+
+
+/* Ajuste para Móviles */
+@media (max-width: 992px) {
+    .fila-disco-pro {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 20px;
+    }
+    .col-disco-fecha p, .col-disco-accion {
+        text-align: center;
+    }
+    .titulo-album-rojo {
+        font-size: 2.8rem;
+    }
+}

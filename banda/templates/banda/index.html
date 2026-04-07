@@ -1,0 +1,190 @@
+{% extends 'banda/base.html' %}
+{% load static %}
+
+{% block title %}LOUD METAL | HOME{% endblock %}
+
+{% block content %}
+
+<section class="seccion-video-superior">
+    <div class="contenedor-video-pro">
+        {% if video_home %}
+            <video autoplay muted loop playsinline id="video-header">
+                <source src="{{ video_home.video_archivo.url }}" type="video/mp4">
+            </video>
+        {% else %}
+            <div style="background: #000; width: 100%; height: 100vh;"></div>
+        {% endif %}
+
+        <div class="shadow-overlay"></div>
+        
+        <div class="logo-sobre-video">
+            <img src="{% static 'banda/img/logo.png' %}" alt="LOUD METAL" class="logo-central-img">
+            <a href="#seccion-explorar" class="link-explorar-logo">EXPLORAR</a>
+        </div>
+    </div>
+</section>
+
+<section id="seccion-explorar" class="seccion-explorar-loud">
+    <h2 class="titulo-explorar">VERSOS LOUD</h2>
+    <p class="descripcion-explorar">
+        Explora los archivos personales de LOUD. Fotografías nunca antes vistas, instrumentos y arte directamente de la banda.
+    </p>
+
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+            {% for verso in versos %}
+            <div class="swiper-slide">
+                <div class="card-explorar-carrusel">
+                    <div class="contenedor-imagen-loud">
+                        {% if verso.imagen %}
+                            <img src="{{ verso.imagen.url }}" alt="{{ verso.titulo }}">
+                        {% endif %}
+                        <div class="capa-boton">
+                            <a href="#" class="btn-explorar-link">EXPLORAR COLECCIÓN</a>
+                        </div>
+                    </div>
+                    <div class="info-overlay">
+                        <h3>{{ verso.titulo|upper }}</h3>
+                        <p>{{ verso.subtitulo }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="swiper-slide">
+                <p style="color: white; text-align: center;">Próximamente más archivos del abismo...</p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</section>
+
+<section class="seccion-tiempo-loud">
+    <div class="background-crossfade">
+        {% for hito in tiempos %}
+            <div class="slide-bg {% if forloop.first %}active{% endif %}" 
+                 style="background-image: url('{{ hito.imagen_fondo.url }}');">
+                
+                <div class="content-tiempo">
+                    <h3 class="tag-superior">{{ hito.subtitulo|upper }}</h3>
+                    <h1 class="titulo-proximamente">{{ hito.titulo_principal|upper }}</h1>
+                    <p class="texto-cronologia">{{ hito.descripcion }}</p>
+                </div>
+            </div>
+        {% empty %}
+            <p class="error-db">No se encontraron hitos en la DB</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="seccion-discografia-slayer">
+    <div class="disco-header-top">
+        <span class="etiqueta-seccion">DISCOGRAFÍA</span>
+        <a href="#" class="link-ver-todo">VER TODO</a>
+    </div>
+
+<section class="seccion-discografia-slayer">
+
+    <div class="contenedor-lista-discos">
+        {% if discos.0 %} 
+        <div class="fila-disco-pro">
+            
+            <div class="col-disco-fecha">
+                <p>{{ discos.0.fecha_lanzamiento|date:"d \d\e F \d\e Y"|upper }}</p>
+            </div>
+
+            <div class="col-disco-central">
+                <h1 class="titulo-album-rojo">{{ discos.0.titulo|upper }}</h1>
+                <div class="marco-portada-metal">
+                    <img src="{{ discos.0.portada.url }}" alt="{{ discos.0.titulo }}">
+                </div>
+            </div>
+
+            <div class="col-disco-accion">
+                {% if discos.0.link_spotify %}
+                <a href="{{ discos.0.link_spotify }}" target="_blank" class="btn-escuchar-slayer">
+                    ESCUCHAR
+                </a>
+                {% endif %}
+            </div>
+
+        </div>
+        {% else %}
+            <p class="text-center">Próximamente más ruido...</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="seccion-tienda-loud">
+    {% if tienda %}
+    <div class="tienda-header">
+        <span class="tienda-label">{{ tienda.titulo_izquierda|upper }}</span>
+    </div>
+
+    <div class="tienda-grid">
+        <div class="tienda-col-visual">
+            {% if tienda.imagen_collage %}
+                <img src="{{ tienda.imagen_collage.url }}" alt="Loud Merch" class="img-collage">
+            {% else %}
+                <p class="text-white">Sube el collage en el Admin</p>
+            {% endif %}
+        </div>
+
+        <div class="tienda-col-links">
+            <ul class="lista-merch">
+                <li>
+                    <a href="{{ tienda.link_collectibles|default:'#' }}">
+                        <span class="cruz-metal">+</span> PRODUCTOS LOUD
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ tienda.link_merch|default:'#' }}">
+                        <span class="cruz-metal">+</span> OBJETOS DE COLECCIÓN
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+<section class="seccion-lanzamiento-info">
+    <div class="content-abismo">
+        <h1 class="titulo-lanzamiento">ABISMO</h1>
+        <p class="subtitulo-lanzamiento">EL NUEVO VIAJE HACIA LO PROFUNDO</p>
+        <div class="hero-actions">
+            <a href="https://open.spotify.com/artist/TU_ID_DE_ARTISTA" 
+              class="btn-loud-primary" 
+              target="_blank" 
+              rel="noopener noreferrer">
+              ESCUCHAR AHORA
+           </a>
+            <a href="https://www.youtube.com/watch?v=VzNWBVDk-mI" class="btn-loud-outline" target="_blank" >VER VIDEO</a>
+        </div>
+    </div>
+</section>
+
+<section class="seccion-tour-home">
+    <h2 class="titulo-seccion">PRÓXIMOS EVENTOS</h2>
+    <div class="tour-list-home">
+        {% for evento in tours %}
+        <div class="fecha-item">
+            <span class="fecha-num">{{ evento.fecha|date:"d/m" }}</span>
+            <span class="ciudad">{{ evento.ciudad|upper }}</span>
+            <span class="lugar">
+                {% if evento.link_tickets %}
+                    <a href="{{ evento.link_tickets }}" target="_blank">TICKET DISPONIBLE</a>
+                {% else %}
+                    PRÓXIMAMENTE
+                {% endif %}
+            </span>
+        </div>
+        {% empty %}
+        <p style="color: #666; text-align: center;">No hay fechas confirmadas aún.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

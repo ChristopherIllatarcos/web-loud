@@ -1,0 +1,590 @@
+/* PROYECTO: LOUD METAL - ESTILO "ABISMO" 
+   ESTADO: Versión Final Unificada y Corregida
+*/
+
+/* 1. Fuente para todo el cuerpo (Texto normal, párrafos, links) */
+body, p, span, a, input, textarea {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 400; /* Peso normal */
+    color: #fff;      /* Asumo que el fondo es oscuro */
+}
+
+/* 2. Fuente para Títulos (H1 hasta H6) y Botones */
+h1, h2, h3, h4, h5, h6, button, .navbar-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1px; /* Un pequeño espacio entre letras queda brutal */
+    text-transform: uppercase; /* Bebas Neue se ve mejor siempre en mayúsculas */
+}
+
+/* 3. Ajuste para los links del Footer (que querías que se estiraran) */
+.footer-links-left a {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700; /* Un poco más gruesa para los links de la izquierda */
+}
+
+/* 4. Ajuste para el botón UNIR del Newsletter */
+.newsletter-form button {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+}
+
+:root {
+    --negro-carbon: #0a0a0a;
+    --gris-acero: #1a1a1a;
+    --gris-brillante: #4a4a4a;
+    --dorado-abismo: #c5a059; 
+    --rojo-oscuro: #8b0000;
+    --blanco-metal: #d1d1d1;
+    --fuente-loud: 'Impact', 'Arial Black', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--negro-carbon);
+    color: var(--blanco-metal);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Fondo con el aura de la imagen */
+.fondo-maestro {
+    background: radial-gradient(circle at top, #1a2a30 0%, #0a0a0a 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* NAVBAR PROFESIONAL */
+.navbar-slayer {
+    position: fixed; /* O sticky, según prefieras */
+    top: 0;
+    width: 100%;
+    z-index: 10000 !important; /* MÁXIMA PRIORIDAD */
+    background-color: rgba(0, 0, 0, 0.9); /* Para que no sea transparente al bajar */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+/* Alineación Izquierda */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 40px; /* Espacio entre el logo y los textos */
+}
+
+.nav-item {
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Arial Black', sans-serif; 
+    /* Bajamos a 14px o 15px para que se vea más elegante */
+    font-size: 15px; 
+    letter-spacing: 1px;
+    margin: 0 12px; /* Un poco menos de espacio entre ellos */
+    transition: color 0.3s;
+}
+/* El toque verde que elegimos ayer */
+.nav-item:hover {
+    color: #00c4b3; 
+}
+
+/* Alineación Derecha */
+.nav-right {
+    display: flex;
+    align-items: center;
+    /* Controlamos la separación general de todo el bloque derecho */
+    gap: 20px; 
+    /* Le damos un poco de aire respecto al borde de la pantalla */
+    margin-right: 20px; 
+}
+
+.social-icon i, .login-icon-only i {
+    font-size: 1.6rem; /* Iconos más grandes y claros */
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+/* Aplicamos el verde solo al hover para que se mantenga serio */
+.social-icon:hover i, .login-icon-only:hover i, .nav-item:hover {
+    color: #00c4b3;
+    transform: translateY(-3px);
+}
+
+.social-icon {
+    color: #fff;
+    font-size: 1.1rem;
+    transition: transform 0.3s, color 0.3s;
+}
+
+.social-icon:hover {
+    color: #00c4b3;
+    transform: translateY(-3px); /* El flote que nos gusta */
+}
+
+.social-icon, .login-icon-only {
+    color: #fff;
+    font-size: 1.4rem; /* Iconos un poco más grandes */
+    transition: transform 0.3s, color 0.3s;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.social-icon:hover, .login-icon-only:hover {
+    color: #00c4b3;
+    transform: translateY(-5px);
+}
+
+.img-logo-loud {
+    filter: invert(18%) sepia(86%) saturate(850%) hue-rotate(125deg);
+    height: 150px !important; 
+    width: auto;
+
+    /* Posición y Centrado */
+    position: relative;
+    top: -5px; 
+
+    /* Márgenes para no ensanchar el menú */
+    margin-top: -50px;
+    margin-bottom: -50px;
+    
+    z-index: 999; 
+    
+    /* Transición suave para que el brillo no sea brusco */
+    transition: filter 0.5s ease; /* Solo transicionamos el filtro */
+}
+
+/* Enlaces: Fuente más imponente */
+.nav-links {
+    margin-left: 50px; /* Más espacio respecto al logo */
+    display: flex;
+    gap: 30px; /* Espacio uniforme entre palabras */
+}
+
+
+/* Mantiene el enlace como contenedor y asegura que no pierda su posición */
+.logo-link-central {
+    display: inline-block; /* O 'float: left' si así lo tenías anteriormente */
+    vertical-align: middle;
+}
+
+.img-logo-loud {
+    filter: invert(18%) sepia(86%) saturate(850%) hue-rotate(125deg);
+    height: 150px !important; 
+    width: auto;
+
+    /* Posición y Centrado que elegiste */
+    position: relative;
+    top: -5px; 
+
+    /* Márgenes para no ensanchar el menú */
+    margin-top: -50px;
+    margin-bottom: -50px;
+    
+    z-index: 999; 
+    
+    /* Transición suave para que el brillo no sea brusco */
+    transition: all 0.4s ease; 
+}
+
+.img-logo-loud:hover {
+    /* Combinación mística: subimos brillo y agregamos aura neón */
+    filter: invert(18%) sepia(86%) saturate(850%) hue-rotate(125deg) 
+            brightness(1.8)  /* Un verde mucho más intenso */
+            drop-shadow(0 0 25px rgba(0, 196, 179, 1)); /* Aura neón potente */
+
+    /* Forzamos que NO se mueva nada (estático) */
+    transform: none !important; 
+    
+    cursor: pointer;
+}
+
+
+.nav-link {
+    font-family: var(--fuente-loud);
+    color: var(--blanco-metal);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    padding: 10px 15px;
+    transition: 0.3s;
+    letter-spacing: 1px;
+}
+
+.nav-link:hover {
+    color: var(--dorado-abismo);
+    text-shadow: 0 0 8px rgba(197, 160, 89, 0.8), 
+                 0 0 15px rgba(197, 160, 89, 0.5); /* Brillo doble */
+    transform: translateY(-2px);
+    letter-spacing: 2px; /* Un pequeño despliegue al iluminarse */
+}
+
+.btn-contacto {
+    background: linear-gradient(180deg, var(--rojo-oscuro) 0%, #300 100%) !important;
+    border: 1px solid #ff0000 !important;
+    border-radius: 4px;
+}
+
+/* El botón de contacto brilla en rojo para resaltar */
+.btn-contacto:hover {
+    box-shadow: 0 0 20px rgba(139, 0, 0, 0.8);
+    color: #fff;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+/* HERO SECTION - CENTRADO DE CONTENIDO */
+.hero-loud {
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* Asegúrate que la imagen se llame abismo_bg.png en tu carpeta img */
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+                url('../img/abismo_bg.png') no-repeat center center;
+    background-size: cover;
+    padding: 0 20px;
+}
+
+.titulo-lanzamiento {
+    font-family: var(--fuente-loud);
+    font-size: clamp(3rem, 10vw, 6rem);
+    color: var(--dorado-abismo);
+    letter-spacing: 10px;
+    text-shadow: 0 0 20px rgba(0,0,0,1);
+    margin-bottom: 10px;
+}
+
+.subtitulo-lanzamiento {
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+/* RESET PARA EL CONTENEDOR DE BOTONES */
+.hero-actions {
+    display: flex !important;      /* Forzamos Flexbox */
+    justify-content: center !important; /* Centrado horizontal total */
+    align-items: center !important;     /* Alineación vertical */
+    flex-direction: row !important;     /* Aseguramos que vayan uno al lado del otro */
+    gap: 20px !important;               /* Espacio entre botones */
+    margin-top: 40px !important;        /* Espacio bajo el subtítulo */
+    width: 100% !important;             /* Que ocupe todo el ancho del hero */
+}
+
+/* AJUSTE PARA LOS BOTONES (Para que no se estiren feo) */
+.btn-loud-primary, 
+.btn-loud-outline {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;      /* Ancho mínimo para que se vean parejos */
+    padding: 12px 25px;
+    text-align: center;
+    margin: 0 !important;   /* Quitamos márgenes antiguos que los empujen */
+}
+
+
+.btn-loud-primary {
+    background-color: var(--dorado-abismo);
+    color: #000;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-family: var(--fuente-loud);
+    transition: 0.3s;
+}
+
+.btn-loud-outline {
+    border: 2px solid var(--blanco-metal);
+    color: var(--blanco-metal);
+    padding: 13px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-family: var(--fuente-loud);
+    transition: 0.3s;
+}
+
+.btn-loud-primary:hover {
+    background-color: #c9a05f; /* Un dorado un poco más claro al hover */
+    box-shadow: 0 0 15px rgba(200, 160, 95, 0.5); /* Brillo dorado */
+}
+
+.btn-loud-primary:hover, .btn-loud-outline:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(197, 160, 89, 0.4);
+}
+
+/* SECCIÓN PRÓXIMOS ATAQUES EN HOME */
+.seccion-tour-home {
+    padding: 80px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.titulo-seccion {
+    font-family: var(--fuente-loud);
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: var(--blanco-metal);
+    letter-spacing: 3px;
+}
+
+.fecha-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: rgba(255,255,255,0.03);
+    margin-bottom: 15px;
+    border-left: 5px solid var(--dorado-abismo);
+    transition: 0.3s;
+}
+
+.fecha-item:hover {
+    background: rgba(255,255,255,0.07);
+}
+
+/* FOOTER */
+.footer-loud {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('/static/banda/img/footer.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 60px 0 40px 0;
+    position: relative;
+    color: white;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Centra verticalmente */
+    padding: 20px 40px;
+    position: relative;
+}
+
+.footer-center {
+    flex: 1; /* Toma el 1/3 central */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra horizontalmente todo el contenido */
+    gap: 15px; /* Espacio entre logo e iconos */
+    text-align: center;
+}
+
+.logo-footer img {
+    max-width: 250px; /* Tamaño aumentado del logo */
+    height: auto;
+    display: block;
+}
+
+
+.newsletter-wrapper {
+    flex: 1; /* Toma el 1/3 final */
+    display: flex;
+    justify-content: flex-end; /* Pega el form al borde derecho */
+}
+
+/* Estilo de los Iconos */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 25px; /* Espacio entre iconos sociales */
+}
+
+.social-icons i {
+    font-size: 1.8rem;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.social-icons a {
+    color: var(--blanco-metal);
+    font-size: 2.5rem;
+    margin: 0 20px;
+    display: inline-block;
+    transition: all 0.3s ease;
+    animation: flotar 3s ease-in-out infinite; /* El efecto flotante */
+}       
+
+/* Retraso para que no floten todos al mismo tiempo */
+.social-icons a:nth-child(2) { animation-delay: 0.5s; }
+.social-icons a:nth-child(3) { animation-delay: 1s; }
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); } /* Sube 12px en el aire */
+}
+
+.social-icons a:hover {
+    animation-play-state: paused; /* Se detiene al poner el mouse encima */
+    transform: scale(1.2);
+}
+
+/* Colores de marca al pasar el mouse */
+.social-icons a:hover .fa-instagram { color: #E1306C; }
+.social-icons a:hover .fa-spotify { color: #1DB954; }
+.social-icons a:hover .fa-youtube { color: #FF0000; }
+
+.copy {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: var(--gris-brillante);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.login-icon-only {
+    color: #004d40; /* El verde profundo de la imagen */
+    font-size: 1.5rem; /* Tamaño del icono para que se vea claro */
+    text-decoration: none;
+    margin-left: 10px; /* Espacio después de 'Contacto' */
+    display: inline-block;
+    vertical-align: middle;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Efecto de flote y cambio de tono al pasar el cursor */
+.login-icon-only:hover {
+    transform: translateY(-5px); /* Flota igual que el logo principal */
+    color: #00c4b3; /* El verde brillante para resaltar la acción */
+}
+
+/* --- BOTÓN VOLVER ARRIBA LOUD --- */
+#btn-subir-loud {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999; /* Para que esté por encima de todo */
+    width: 50px;
+    height: 50px;
+    background-color: #000;
+    border: 2px solid #4ade80; /* El verde místico */
+    color: #4ade80;
+    border-radius: 4px;
+    display: none; /* El JS lo pondrá en 'flex' al bajar */
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.3s ease;
+    box-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+}
+
+/* El efecto de brillo y color cuando pasas el mouse */
+#btn-subir-loud:hover {
+    background-color: #4ade80;
+    color: #000;
+    box-shadow: 0 0 25px #4ade80;
+    transform: translateY(-5px); /* Sube un poquito */
+}
+
+/* Animación de pulsación constante (Brillo místico) */
+@keyframes pulso-verde {
+    0% { box-shadow: 0 0 10px rgba(74, 222, 128, 0.4); }
+    50% { box-shadow: 0 0 20px rgba(74, 222, 128, 0.8); }
+    100% { box-shadow: 0 0 10px rgba(74, 222, 128, 0.4); }
+}
+
+#btn-subir-loud {
+    animation: pulso-verde 2s infinite;
+}
+
+/* Clase para mostrar el botón (la usaremos con JS) */
+#btn-subir-loud.mostrar {
+    opacity: 1;
+    visibility: visible;
+}
+
+.newsletter-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    padding: 20px;
+}
+
+.newsletter-form {
+    display: flex;
+    border: 2px solid #fff;
+    width: 380px;
+}
+
+.newsletter-form input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 10px 15px;
+    font-family: 'Oswald', sans-serif;
+    outline: none;
+    flex-grow: 1;
+}
+
+.newsletter-form button {
+    background: #fff;
+    color: #000;
+    border: none;
+    /* AJUSTE 2: Para anchar el botón, le damos un ancho fijo */
+    width: 90px; 
+    /* Quitamos el padding lateral para que el ancho mande */
+    padding: 0; 
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: bold;
+    font-size: 1.1rem; /* Un poco más grande la letra */
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.newsletter-form button:hover {
+    background: #cc0000; /* Rojo sangre para el toque metal */
+    color: #fff;
+}
+
+.copy {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+/* Contenedor de links a la izquierda */
+.footer-links-left {
+    flex: 1; /* Toma 1/3 del espacio */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Estilo de los links (Blanco y Oswald) */
+.footer-links-left a {
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    /* text-transform: uppercase; */
+    transition: all 0.3s ease;
+}
+
+/* Efecto cuando se pasa el cursor (Hover) */
+.footer-links-left a:hover {
+    letter-spacing: 4px; /* Aquí es donde se "estira" la palabra */
+    color: #cc0000;      /* Opcional: un toque rojo al estirarse */
+    padding-left: 5px;   /* Pequeño desplazamiento a la derecha */
+}
+
+/* Asegúrate de que el footer-content mantenga el alineado */
+.footer-content {
+    align-items: flex-start; /* Para que los links empiecen desde arriba */
+    padding-top: 20px;
+}

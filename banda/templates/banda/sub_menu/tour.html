@@ -1,0 +1,38 @@
+{% extends 'banda/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'banda/css/sub_menu_giras.css' %}?v=1.1">
+{% endblock %}
+
+{% block content %}
+<div class="tour-page-wrapper">
+    <div class="container py-5">
+        
+        <div class="text-center mb-4">
+            <h1 class="metal-title">PRÓXIMAS GIRAS</h1>
+            <div class="tour-divider"></div>
+        </div>
+
+        <div class="tour-list"> {% for show in tours %}
+    <div class="tour-item">
+        <div class="info">
+            <span class="date-text">{{ show.fecha }}</span>
+            <span class="fest-name d-block">{{ show.festival }}</span>
+        </div>
+        
+        <div class="tour-location">
+            <i class="fas fa-map-marker-alt"></i> {{ show.ciudad }}
+        </div>
+
+        <div class="actions">
+            <a href="{{ show.link_tickets }}" class="btn-tickets" target="_blank">TICKETS</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+        <p class="powered-by">POWERED BY LOUD METAL ENGINE</p>
+    </div>
+</div>
+{% endblock %}

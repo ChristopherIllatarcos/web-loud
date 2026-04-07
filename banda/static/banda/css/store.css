@@ -1,0 +1,99 @@
+.seccion-tienda-loud {
+    background-color: #000;
+    padding: 40px 5%; /* Reducimos un poco el padding */
+    color: #fff;
+}
+
+.tienda-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.tienda-label {
+    letter-spacing: 5px;
+    font-size: 0.9rem;
+    color: #4ade80; /* VERDE MÍSTICO LOUD */
+    opacity: 0.8;
+}
+
+.tienda-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    align-items: center;
+    max-width: 1100px; /* Limitamos el ancho total */
+    margin: 0 auto;
+    gap: 20px;
+}
+
+/* Efecto Collage */
+.tienda-col-visual {
+    text-align: center;
+}   
+
+.img-collage {
+    width: 100%;
+    max-width: 450px; /* AJUSTA ESTE VALOR para achicar la imagen */
+    height: auto;
+    filter: drop-shadow(0 0 15px rgba(74, 222, 128, 0.2)); /* Sombra verde sutil */
+    transition: transform 0.4s ease;
+}
+
+.img-collage:hover {
+    transform: scale(1.05);
+}
+
+.tienda-col-visual:hover .img-collage {
+    transform: scale(1.02);
+}
+
+/* Links Estilo Slayer */
+.lista-merch {
+    list-style: none;
+    padding: 0;
+}
+
+.lista-merch li {
+    margin-bottom: 25px;
+}
+
+.lista-merch a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    transition: 0.3s;
+}
+
+/* La Cruz Invertida */
+.cruz-metal {
+    display: inline-block;
+    transform: rotate(180deg); /* Volteamos el + para que parezca cruz */
+    margin-right: 15px;
+    font-size: 1.8rem;  
+    color: #4ade80;
+}
+
+.lista-merch a:hover {
+    color: #4ade80;
+    transform: translateX(10px); /* Pequeño desplazamiento a la derecha */
+}
+.lista-merch a:hover .cruz-metal {
+    color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tienda-grid {
+        grid-template-columns: 1fr;
+    }
+    .img-collage {
+        max-width: 300px;
+    }
+    .lista-merch a {
+        font-size: 1.5rem;
+        justify-content: center;
+    }
+}
